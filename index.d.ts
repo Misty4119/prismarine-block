@@ -1,9 +1,11 @@
 import { Vec3 } from 'vec3';
-import { Biome } from 'prismarine-biome';
+import BiomeLoader from 'prismarine-biome';
 import { NBT } from 'prismarine-nbt';
-import { NormalizedEnchant } from 'prismarine-item';
-import Registry from 'prismarine-registry';
+import Registry = require('prismarine-registry');
 import { ChatMessage } from 'prismarine-chat';
+
+type Biome = InstanceType<ReturnType<typeof BiomeLoader>>
+type NormalizedEnchant = { name: string, lvl: number }
 
 interface Effect {
     id: number;
@@ -13,9 +15,10 @@ interface Effect {
 
 type States = { [key: string]: string | number }
 
-export type Shape = [number, number, number, number, number, number]; 
+declare namespace loader {
+export type Shape = [number, number, number, number, number, number];
 
-export declare class Block {
+export class Block {
     /**
      * Constructor of a block
      * @param type is the block numerical id
@@ -198,9 +201,10 @@ export declare class Block {
      */
     static getHash(prefixedName: string, states: States): number | undefined;
 }
+}
 
 /** @deprecated */
-function loader(mcVersion: string): typeof Block;
-function loader(registry: ReturnType<typeof Registry>): typeof Block;
+declare function loader(mcVersion: string): typeof loader.Block;
+declare function loader(registry: Registry.Registry): typeof loader.Block;
 
 export = loader
